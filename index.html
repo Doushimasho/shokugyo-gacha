@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>職業ガチャ｜仕事ガチャを回して、知らない仕事に出会う</title>
+<link rel="canonical" href="https://doushimasho.github.io/shokugyo-gacha/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doushimasho.github.io/shokugyo-gacha/">
+<meta property="og:image" content="https://doushimasho.github.io/shokugyo-gacha/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="claude:search" content="職業ガチャ（仕事ガチャ）。3つの質問でコインを作ってガチャガチャを回すと、1,070の仕事の中から1つがカプセルで出てくる。動画のある仕事は金のカプセルで、解説動画へ飛べる。出た仕事は自分のコレクションにたまる。">
+<meta name="description" content="仕事ガチャを回すと、1,070の仕事の中から1つが出てきます。中身・なり方・1日の流れは5分の動画で。無料・登録なしの職業ガチャ。">
+<meta property="og:title" content="職業ガチャ｜回すと、知らない仕事が出てくる">
+<meta property="og:description" content="コインを作って回すだけの仕事ガチャ。1,070の仕事をコレクションしよう。">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "職業ガチャ（仕事ガチャ）とは？", "acceptedAnswer": {"@type": "Answer", "text": "ガチャを回すと、世の中にある 1,070 の仕事の中から 1 つが出てくる無料のページです。知らなかった仕事に出会うために作りました。"}}, {"@type": "Question", "name": "出た仕事のことは、どこで分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "金のカプセルから出た仕事には、中身・なり方・1日の流れ・現場の声を 5 分ほどで紹介した動画が付いています。動画がまだ無い仕事は、特徴と、調べるためのリンクを出します。"}}, {"@type": "Question", "name": "自分に向いている仕事が分かりますか？", "acceptedAnswer": {"@type": "Answer", "text": "向き不向きを決めるものではありません。3 つの質問の答えに近い仕事が少し出やすくなるだけです。気になった仕事を、調べるきっかけに使ってください。"}}, {"@type": "Question", "name": "授業や配信で使ってもいいですか？", "acceptedAnswer": {"@type": "Answer", "text": "どうぞ自由に使ってください。出た仕事について調べて話す、といった使い方ができます。"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:#1d1240;font-family:"Hiragino Maru Gothic ProN","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;color:#fff}
+#stage{position:fixed;inset:0;overflow:hidden;background:radial-gradient(circle at 50% 55%,#ffffff 0,#fff6fb 28%,rgba(255,255,255,0) 58%),linear-gradient(180deg,#ffd6ec 0%,#ffeccd 48%,#cdeeff 100%)}
+#stage:before{content:"";position:absolute;inset:0;background:radial-gradient(rgba(255,255,255,.75) 2px,transparent 2.6px) 0 0/24px 24px;opacity:.7}
+#stage:after{content:none}
+.fcap{position:absolute;opacity:.55;filter:blur(.6px);animation:float 9s ease-in-out infinite;pointer-events:none}
+@keyframes float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-22px) rotate(18deg)}}
+.rays{position:absolute;left:50%;top:52%;width:260vmax;height:260vmax;margin:-130vmax 0 0 -130vmax;background:repeating-conic-gradient(rgba(255,255,255,.07) 0 6deg,rgba(255,255,255,0) 6deg 18deg);animation:spin 60s linear infinite;-webkit-mask:radial-gradient(circle,#000 0,transparent 45%);mask:radial-gradient(circle,#000 0,transparent 45%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:8}
+#mwrap{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;align-items:center;justify-content:center;padding:118px 0 200px}
+.recent{display:flex;gap:6px;overflow-x:auto;max-width:100%;padding:8px 2px 0;scrollbar-width:none}.recent::-webkit-scrollbar{display:none}
+.recent:empty{display:none}
+.recent .rl{flex:none;font-size:11px;font-weight:800;color:#8a5a8a;align-self:center}
+.recent a{flex:none;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--rc);border-radius:999px;padding:3px 10px 3px 3px;font-size:12px;font-weight:800;color:#3a2a20;text-decoration:none;white-space:nowrap}
+.recent img{width:22px;height:22px}
+.recent a{max-width:190px;overflow:hidden;text-overflow:ellipsis}
+#machine{position:relative;height:min(100%,calc((100vw - 24px)*1.333));aspect-ratio:3/4;transition:transform .2s}
+#machine img{position:absolute;inset:0;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+#mimg{filter:drop-shadow(0 18px 22px rgba(90,30,80,.35))}
+#himg{transform-origin:50% 77%;cursor:pointer}
+#mplate{position:absolute;left:26%;width:48%;top:60.2%;height:6.4%;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#mplate img{position:static!important;width:auto!important;height:auto!important;max-width:94%;max-height:90%;object-fit:contain}
+#slotglow{position:absolute;left:73.2%;top:76.5%;width:13%;aspect-ratio:1;margin:-6.5% 0 0 -6.5%;border-radius:50%;background:radial-gradient(circle,#fff6b0 0,rgba(255,220,80,.6) 35%,transparent 70%);opacity:0;pointer-events:none}
+.tapme{position:absolute;left:50%;top:77%;transform:translate(-50%,-50%);width:26%;aspect-ratio:1;border-radius:50%;border:4px solid rgba(255,240,150,.9);animation:ping 1.4s ease-out infinite;pointer-events:none;display:none}
+.tapme.on{display:block}
+@keyframes ping{0%{transform:translate(-50%,-50%) scale(.8);opacity:1}100%{transform:translate(-50%,-50%) scale(1.5);opacity:0}}
+.shake{animation:shk .12s linear infinite}
+@keyframes shk{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-3px,1px) rotate(-.6deg)}50%{transform:translate(2px,-1px) rotate(.5deg)}75%{transform:translate(-2px,2px) rotate(-.3deg)}100%{transform:translate(0,0)}}
+/* 出てきたカプセル */
+#capw{position:fixed;left:0;top:0;width:var(--cs);height:var(--cs);z-index:7;display:none;cursor:pointer;will-change:transform}
+#capw img{position:absolute;inset:0;width:100%;height:100%}
+#capw .aura{position:absolute;inset:-60%;border-radius:50%;background:radial-gradient(circle,var(--ac) 0,transparent 62%);}
+#capw.rb .aura{background:radial-gradient(circle,#fff 0,transparent 30%),conic-gradient(#ff3b6b,#ffb000,#ffe63a,#3ddc6a,#29b6ff,#8a5cff,#ff3b6b);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%);mask:radial-gradient(circle,#000 0,transparent 62%)}
+#capw.rb .aray{background:repeating-conic-gradient(#ff3b6b 0 8deg,transparent 8deg 16deg,#ffe63a 16deg 24deg,transparent 24deg 32deg,#29b6ff 32deg 40deg,transparent 40deg 48deg)}
+#capw .aura{opacity:0;transition:opacity .4s}
+#capw .aray{position:absolute;inset:-120%;background:repeating-conic-gradient(var(--ac) 0 8deg,transparent 8deg 24deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%);opacity:0;animation:spin 6s linear infinite}
+#capw.glow .aura{opacity:.9}#capw.glow .aray{opacity:.55}
+#dim{position:fixed;inset:0;background:radial-gradient(circle at 50% 47%,rgba(40,14,70,.25) 0,rgba(30,10,50,.72) 62%);opacity:0;pointer-events:none;z-index:6;transition:opacity .5s}
+#dim.on{opacity:1}
+#stage,.ui{transition:filter .4s}
+body.focus #stage,body.focus .ui{filter:blur(6px) saturate(.85)}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:9}
+#tapcap{position:fixed;left:0;right:0;bottom:calc(120px + env(safe-area-inset-bottom));text-align:center;font-weight:900;font-size:20px;color:#ffe36e;text-shadow:0 2px 0 #7a2a6a;z-index:7;display:none;animation:bob 1s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.coinfly{position:fixed;left:0;top:0;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:radial-gradient(circle at 35% 30%,#fff6b0,#f5c400 55%,#b08300);box-shadow:0 2px 0 #7a5a00,0 0 18px rgba(255,220,80,.8);z-index:7;pointer-events:none}
+.ui{position:fixed;left:0;right:0;pointer-events:none;display:flex;flex-direction:column;align-items:center}
+.top{top:0;padding:calc(10px + env(safe-area-inset-top)) 14px 0}
+.bottom{bottom:0;padding:0 14px calc(16px + env(safe-area-inset-bottom))}
+.ui > *{pointer-events:auto}
+.brand{font-size:12px;color:#a0588a;text-decoration:none;font-weight:700}
+.logo{display:block;width:min(62vw,300px);margin:0 auto -4px}
+h1{margin:0;font-size:0;line-height:0}
+.quote{margin:2px 0 0;font-size:13.5px;color:#6b3f73;text-align:center;font-weight:700}
+.coll{margin-top:6px;background:#fff;border-radius:999px;padding:5px 16px;font-size:13px;font-weight:800;cursor:pointer;border:2px solid #f3c6e0;color:#7a3a72;font-family:inherit;box-shadow:0 3px 0 #f0b5d6}
+.btn{border:none;border-radius:999px;font-family:inherit;font-weight:900;cursor:pointer;font-size:20px;padding:15px 34px;color:#fff;background:linear-gradient(180deg,#ff8a3d,#f0521c);box-shadow:0 6px 0 #a8360e,0 10px 18px rgba(0,0,0,.35);min-width:240px}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #a8360e}
+.btn.gold{background:linear-gradient(180deg,#ffe36e,#f5b500);color:#5a3a00;box-shadow:0 6px 0 #b07c00,0 10px 18px rgba(0,0,0,.35)}
+.hint{font-size:13px;color:#7a4a7a;margin:8px 0 0;text-align:center;font-weight:700}
+.coinbox{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:800;color:#5a2a5a;background:#fff;border-radius:999px;padding:4px 14px 4px 4px;box-shadow:0 3px 10px rgba(120,50,110,.15)}
+.coin{width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:18px;background:radial-gradient(circle at 35% 30%,#fff6b0,#f5c400 55%,#b08300);box-shadow:0 2px 0 #7a5a00}
+/* パネル */
+.panel{position:fixed;inset:0;background:rgba(20,10,48,.72);display:none;align-items:center;justify-content:center;padding:16px;z-index:10}
+.panel.on{display:flex}
+.sheet{background:#fffaf0;color:#3a2a20;border-radius:24px;max-width:420px;width:100%;padding:22px 18px;box-shadow:0 12px 40px rgba(0,0,0,.4);max-height:92vh;overflow:auto;text-align:center}
+.sheet h2{margin:0 0 4px;font-size:22px;color:#6b3fb0}
+.sheet .sub{font-size:14px;color:#7a6a58;margin:0 0 14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{border:3px solid #eadfc8;background:#fff;border-radius:18px;padding:14px 6px;font-size:16px;font-weight:700;font-family:inherit;color:#3a2a20;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.opt span{font-size:34px;line-height:1}
+#cbuild{display:block;margin:-4px auto 6px;overflow:visible}
+#cbuild .wd{transform-origin:60px 60px;animation:wdin .45s cubic-bezier(.2,1.5,.4,1)}
+@keyframes wdin{0%{transform:scale(1.8);opacity:0}100%{transform:none;opacity:1}}
+#coinget{position:fixed;inset:0;z-index:11;display:none;align-items:center;justify-content:center;flex-direction:column;background:radial-gradient(circle,rgba(40,16,80,.55),rgba(10,4,28,.85));pointer-events:none}
+#coinget.on{display:flex}
+#coinget .big{width:min(52vw,220px);height:min(52vw,220px);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:min(24vw,100px);background:radial-gradient(circle at 35% 30%,#fffbd0,#ffd23a 45%,#d99a00 80%,#a87000);box-shadow:0 0 0 8px #ffe57a inset,0 0 0 12px #c58a00 inset,0 0 60px rgba(255,210,80,.9);position:relative;overflow:hidden}
+#coinget .big:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.85) 48%,transparent 60%);transform:translateX(-120%);animation:shine 1.2s .5s ease-in-out}
+@keyframes shine{to{transform:translateX(120%)}}
+#coinget .cname{margin-top:12px;font-weight:900;font-size:20px;color:#fff;text-shadow:0 2px 0 #7a2a6a}
+#coinget img{width:min(86vw,420px);margin-bottom:-6px}
+.sfx{position:fixed;pointer-events:none;z-index:10;transform:translate(-50%,-50%)}
+.close{background:none;border:none;color:#a08a70;font-size:14px;margin-top:14px;cursor:pointer;font-family:inherit;text-decoration:underline}
+/* 結果カード */
+.card{border-radius:22px;padding:18px 16px;color:#3a2a20;background:#fff}
+.rar{display:inline-block;white-space:nowrap;border-radius:999px;padding:3px 14px;font-weight:900;font-size:15px;color:#fff;margin-bottom:6px}
+.r0{background:linear-gradient(90deg,#ff4fd8,#ffb800,#3be0ff)}.r1{background:#e0a400}.r2{background:#8a5ad6}.r3{background:#3c8fd6}.r4{background:#6aa84f}
+.hem{font-size:56px;line-height:1.1;margin:6px 0 0}
+.hname{font-size:26px;font-weight:900;margin:4px 0;color:#3a2a20}
+.hdesc{font-size:15.5px;line-height:1.75;margin:6px 0 10px;text-align:left}
+.newtag{display:inline-block;background:#ff4f6d;color:#fff;font-size:12px;font-weight:900;border-radius:6px;padding:1px 8px;margin-left:6px;vertical-align:middle}
+.vthumb{position:relative;display:block;border-radius:14px;overflow:hidden;margin:8px 0;background:#000}
+.vthumb img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vthumb b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:rgba(230,40,30,.92);display:flex;align-items:center;justify-content:center;color:#fff;font-size:22px;padding-left:4px}
+.act{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;margin:8px 0;text-decoration:none;font-weight:900;font-size:16px}
+.a-amz{background:#fff4e0;color:#7a4b12;border:2px solid #f3d39c}.a-try{background:#e8f3df;color:#2f5b24;border:2px solid #bcd9ad}.a-more{background:#f3eefc;color:#5a3a96;border:2px solid #d9cdf3}.a-x{background:#111;color:#fff}
+.small{font-size:12px;color:#a08a70;margin:8px 0 0}
+.againbar{position:sticky;bottom:0;margin:10px 0 0;padding:10px 0 calc(8px + env(safe-area-inset-bottom));background:linear-gradient(180deg,rgba(255,250,240,0),#fffaf0 30%);z-index:3}
+.againbar .close{margin-top:6px}
+.deepnote{font-size:12.5px;color:#6a4a8a;line-height:1.6;margin:14px 0 4px;text-align:left;background:#f6f0ff;border-radius:12px;padding:10px 12px}
+/* 仕事カード */
+.hcard{position:relative;border-radius:20px;padding:10px;background:var(--rc);box-shadow:0 10px 30px rgba(0,0,0,.35);overflow:hidden;text-align:left;animation:cardin .6s cubic-bezier(.2,1.4,.4,1)}
+@keyframes cardin{0%{transform:perspective(800px) rotateY(90deg) scale(.6)}100%{transform:none}}
+.hcard.r0{--rc:linear-gradient(135deg,#ff4fd8,#ffb800,#3be0ff,#8a5ad6)}.hcard.r1{--rc:linear-gradient(135deg,#ffe27a,#e0a400 60%,#fff1b0)}.hcard.r2{--rc:linear-gradient(135deg,#b48cff,#7b45e0)}.hcard.r3{--rc:linear-gradient(135deg,#7cc8ff,#2f86e0)}.hcard.r4{--rc:linear-gradient(135deg,#9be3a5,#4aa860)}
+.hc-in{background:#fffaf0;border-radius:13px;padding:10px 12px 12px;position:relative;z-index:1}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.hc-no{font-size:12px;color:#a08a70;font-weight:700}
+.hc-art{position:relative;display:flex;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:linear-gradient(135deg,#fff1d6,#ffe0f0);align-items:center;justify-content:center;font-size:72px;text-decoration:none;cursor:pointer}
+.hc-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.hc-art b,.hc-art .hc-em{pointer-events:none}
+.hc-vlabel{font-size:13px;font-weight:800;color:#c0392b;margin:10px 0 4px}
+.hdesc2{font-size:15px;line-height:1.7;margin:4px 0 2px;color:#4a3a30}
+.a-deep{background:linear-gradient(135deg,#7b45e0,#c04ac0);color:#fff;border:none;box-shadow:0 3px 0 #5a2aa8}
+.more3{margin:12px 0 4px;text-align:left}.more3 p{font-size:13px;font-weight:800;color:#7a6a58;margin:0 0 6px}
+.more3 a{display:inline-block;max-width:100%;white-space:normal;vertical-align:top;margin:0 6px 6px 0;padding:6px 12px;border-radius:999px;background:#fff;border:2px solid #eadfc8;color:#3a2a20;font-weight:700;font-size:14px;text-decoration:none}
+.hc-art b{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:50px;height:50px;border-radius:50%;background:rgba(230,40,30,.92);display:flex;align-items:center;justify-content:center;color:#fff;font-size:20px;padding-left:4px}
+.hc-em{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hc-name{font-size:34px;font-weight:900;margin:4px 0 0;color:#2a1a10;line-height:1.25;text-align:center;font-family:"M PLUS Rounded 1c",inherit}
+.hc-genre{font-size:13px;color:#7a6a58;font-weight:700;margin:2px 0 8px;text-align:center}
+.holo{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 45%,rgba(255,200,255,.35) 50%,rgba(160,240,255,.35) 55%,transparent 70%);background-size:250% 100%;mix-blend-mode:overlay;animation:holo 2.6s linear infinite}
+@keyframes holo{0%{background-position:150% 0}100%{background-position:-100% 0}}
+/* コレクション */
+.cbar{height:12px;border-radius:99px;background:#eee3cf;overflow:hidden;margin:6px 0 4px}.cbar i{display:block;height:100%;background:linear-gradient(90deg,#ffb800,#ff4fd8)}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px;text-align:center}
+.citem{background:#fff;border:2px solid #eadfc8;border-radius:14px;padding:8px 4px;font-size:12.5px;font-weight:700;color:#3a2a20;text-decoration:none;line-height:1.35}
+.citem span{display:block;font-size:26px}
+.citem.r0{border-color:#ff4fd8}.citem.r1{border-color:#e0a400}
+.dai{display:flex;justify-content:space-between;font-size:13.5px;border-bottom:1px dashed #eadfc8;padding:5px 2px;text-align:left}
+.badge{display:inline-block;min-width:1.4em}
+.rank{display:inline-block;background:#6b3fb0;color:#fff;border-radius:999px;padding:3px 14px;font-weight:900;font-size:15px;margin:2px 0 6px}
+.rrow{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;font-size:12.5px;margin:6px 0}
+.rrow span{background:#f3eefc;border-radius:8px;padding:2px 8px;color:#5a3a96;font-weight:700}
+.getb{background:linear-gradient(90deg,#fff1b8,#ffe0f4);border:2px solid #f5c400;border-radius:14px;padding:10px;margin:8px 0;font-weight:900;font-size:15.5px;color:#7a4b12}
+#cimg{width:100%;border-radius:14px;margin-top:10px;display:none}
+/* 広告休憩 */
+.adbox{background:#fff;color:#3a2a20;border-radius:20px;max-width:380px;width:100%;padding:18px;text-align:center}
+.adlabel{font-size:11px;color:#a08a70;letter-spacing:.1em}
+#toast{position:fixed;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);font-size:44px;font-weight:900;color:#fff;text-shadow:0 4px 0 #b8327a,0 0 24px #ffe36e;opacity:0;pointer-events:none;transition:all .35s;z-index:9}
+#toast.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.hc-pic{display:flex;justify-content:center;margin:6px 0}.hc-pic img{height:min(22vh,170px);object-fit:contain}
+.tagsr{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:8px 0}.tagsr span{background:#f3eee2;border-radius:99px;padding:3px 12px;font-size:13.5px;font-weight:700}
+.a-vid{background:#e6281e;color:#fff;box-shadow:0 3px 0 #9c150e}.what{position:fixed;right:12px;top:calc(10px + env(safe-area-inset-top));z-index:3;width:40px;height:40px;border-radius:50%;border:2px solid #f3c6e0;background:#fff;color:#7a3a72;font:900 18px inherit;cursor:pointer}
+.faq{text-align:left;font-size:15px;line-height:1.7}.faq h3{font-size:16px;color:#6b3fb0;margin:14px 0 2px}.faq p{margin:0}
+button.lk{font-family:inherit;cursor:pointer}.recent button.lk{flex:none;display:flex;align-items:center;gap:4px;background:#fff;border:2px solid var(--rc);border-radius:999px;padding:3px 10px 3px 3px;font-size:12px;font-weight:800;color:#3a2a20;white-space:nowrap}
+:focus-visible{outline:3px solid #f0521c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.fcap,.holo,.tapme,.aray{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="stage"><div id="fcaps"></div>
+  <div id="mwrap"><div id="machine">
+    <img id="mimg" alt="">
+    <div id="mplate"><img id="mplateimg" alt=""></div>
+    <div id="slotglow"></div>
+    <img id="himg" alt="">
+    <div class="tapme" id="tapme"></div>
+  </div></div>
+</div>
+<canvas id="fx"></canvas>
+<div id="capw"><div class="aray"></div><div class="aura"></div><img id="capimg" alt=""><img id="captop" alt="" style="display:none"><img id="capbot" alt="" style="display:none"></div>
+<div id="tapcap"></div>
+<div id="dim"></div>
+<div id="flash"></div>
+<div id="coinget"><img id="cgimg" alt=""><div class="big" id="cgcoin"></div><div class="cname" id="cgname"></div></div>
+<div class="ui top">
+  <a class="brand" href="./" id="brand">📚 職業ずかんの一覧へ</a>
+  <h1 data-t="title">職業ガチャ（仕事ガチャ）</h1><img class="logo" id="logo" alt="職業ガチャ">
+  <p class="quote" data-t="quote">世の中には、知らない仕事がまだまだある。<br>今日は、どの仕事をのぞく？</p>
+  <button class="coll" id="collbtn">📖 <span data-t="collection">あつめた仕事</span> <span id="ccount">0</span> / <span id="ctotal">1060</span></button>
+</div>
+<div class="ui bottom">
+  <div class="coinbox" id="coinbox" style="display:none"><span class="coin" id="coinicon">🪙</span><span id="coinname"></span></div>
+  <button class="btn" id="mainbtn">コインを作る</button>
+  <p class="hint" id="hint">3つの質問に答えて、あなたのコインを作ろう</p>
+  <div class="recent" id="recent"></div>
+</div>
+<button class="what" id="what" aria-label="職業ガチャとは">？</button>
+<div id="toast"></div>
+<div class="panel" id="p-what"><div class="sheet faq"><h2 style="text-align:center">職業ガチャについて</h2><h3>職業ガチャ（仕事ガチャ）とは？</h3><p>ガチャを回すと、世の中にある 1,070 の仕事の中から 1 つが出てくる無料のページです。知らなかった仕事に出会うために作りました。</p><h3>出た仕事のことは、どこで分かりますか？</h3><p>金のカプセルから出た仕事には、中身・なり方・1日の流れ・現場の声を 5 分ほどで紹介した動画が付いています。動画がまだ無い仕事は、特徴と、調べるためのリンクを出します。</p><h3>自分に向いている仕事が分かりますか？</h3><p>向き不向きを決めるものではありません。3 つの質問の答えに近い仕事が少し出やすくなるだけです。気になった仕事を、調べるきっかけに使ってください。</p><h3>授業や配信で使ってもいいですか？</h3><p>どうぞ自由に使ってください。出た仕事について調べて話す、といった使い方ができます。</p><div style="text-align:center"><button class="close" id="wclose">とじる</button></div></div></div>
+
+<div class="panel" id="p-coin"><div class="sheet">
+  <svg id="cbuild" viewBox="0 0 120 120" width="120" height="120"></svg>
+  <h2 id="qtitle"></h2>
+  <p class="sub" data-t="coinSub">コインの形が決まります</p>
+  <div class="opts" id="qopts"></div>
+</div></div>
+
+<div class="panel" id="p-res"><div class="sheet" id="ressheet" style="padding:14px 14px 0">
+  <div class="card" id="rescard"></div>
+  <div class="againbar"><button class="btn" id="again" style="font-size:18px;min-width:0;width:100%" data-t="again">もう1回まわす</button>
+  <button class="close" id="rclose" data-t="back">ガチャにもどる</button></div>
+</div></div>
+
+<div class="panel" id="p-coll"><div class="sheet">
+  <h2>📖 <span data-t="collection">コレクション</span></h2>
+  <div id="crank"></div>
+  <p class="sub" id="ctext"></p>
+  <div class="cbar"><i id="cbari" style="width:0"></i></div>
+  <div class="rrow" id="crar"></div>
+  <button class="btn gold" id="cshot" style="min-width:0;width:100%;font-size:16px;padding:12px;margin:6px 0">🖼️ <span data-t="img">画像にして保存・シェア</span></button>
+  <img id="cimg" alt="">
+  <p class="small" id="cimghint" style="display:none" data-t="imgHint">画像を長押しでも保存できます</p>
+  <div id="cdai" style="margin-top:10px"></div>
+  <div class="cgrid" id="cgrid"></div>
+  <button class="close" id="cclose" data-t="close">とじる</button>
+</div></div>
+
+<script src="job_data.js"></script>
+<script>
+/* ======================= 設定（英語版はここを差し替える） ======================= */
+/*L_START*/
+var ZUKAN = "zukan.html";
+var L = {
+  t:{title:'職業ガチャ（仕事ガチャ）', quote:'世の中には、知らない仕事がまだまだある。<br>今日は、どの仕事をのぞく？', collection:'あつめた仕事', coinSub:'こたえるたびに、コインのかけらが集まります', again:'もう1回まわす', back:'ガチャにもどる', close:'とじる', img:'一覧を画像にする', imgHint:'画像を長押し（右クリック）で保存できます'},
+  home:ZUKAN, dai:function(d){ return d; }, allow:function(j){ return true; },
+  make:'コインを作る', spin:'ガチャをまわす', makeHint:'3つの質問に答えて、あなたのコインを作ろう', spinHint:'ボタンか、ハンドルをタップしてまわそう',
+  open:'カプセルをタップ！', sfx:'ja', key:'job-gacha-coll', qs:[
+    {k:'BS', q:'仕事中は、どっちがいい？', a:[['🏃','体を動かす'],['🧘','じっくり集中']]},
+    {k:'HS', q:'だれと働きたい？', a:[['🙌','人と関わる'],['🙂','ひとりで']]},
+    {k:'OR', q:'どこで働きたい？', a:[['🌳','外で'],['🏠','家でも']]},
+    {k:'MD', q:'得意なのは？', a:[['✂️','ものを作る'],['📊','数字を見る']]},
+    {k:'UF', q:'ひかれるのは？', a:[['🎭','裏方で支える'],['💖','好きを仕事に']]},
+    {k:'LM', q:'やってみたいのは？', a:[['🛟','命を守る'],['🎁','何かを生み出す']]},
+    {k:'JH', q:'気になるのは？', a:[['🦄','めずらしい仕事'],['🏘️','身近な仕事']]},
+    {k:'WE', q:'広げたいのは？', a:[['🌏','世界へ'],['🌱','次の世代へ']]},
+    {k:'NM', q:'わくわくするのは？', a:[['🛸','新しい仕事'],['🏺','手しごと']]}],
+  recent:'さいきん出た仕事', newt:'NEW',
+  shareText:function(n){ return '職業ガチャを回したら「' + n + '」が出た！ #職業ガチャ #仕事ガチャ #職業ずかん'; },
+  coll:function(n){ return 'あつめた仕事 ' + n + ' / ' + AH.length; }, collNone:'まだ何もありません。ガチャをまわそう！',
+  tiers:['ブロンズ','シルバー','ゴールド','コンプリート'], badgeGot:function(d,t){ return '「' + d + '」の' + t + 'バッジを手に入れた！'; },
+  ranks:[[0,'のぞきはじめ'],[10,'仕事さがし人'],[30,'仕事コレクター'],[100,'仕事ものしり'],[300,'職業はかせ'],[600,'歩く職業ずかん'],[1000,'職業ずかんの主']],
+  imgTitle:'職業ガチャ コレクション', imgRare:'さいきん出た仕事', name:function(j){ return AH[j][0]; }
+};
+/*L_END*/
+var COINS0 = { '000':['🌙','月のコイン'], '001':['🎐','風鈴のコイン'], '010':['🍃','葉っぱのコイン'], '011':['🏕️','たき火のコイン'], '100':['⭐','星のコイン'], '101':['🎪','お祭りのコイン'], '110':['⛰️','山のコイン'], '111':['☀️','太陽のコイン'] };
+var COINS = L.coins || COINS0;
+var CAP_COL = [0xff4fd8, 0xffb800, 0x8a5ad6, 0x3c8fd6, 0x6aa84f];
+var IDX = {}; AH.forEach(function(h, j){ IDX[h[4]] = j; });   /* 仕事の番号（med-015 など）→ 並び順。職業リストが増えてもコレクションが壊れないように、保存は番号で行う */
+
+/* ======================= 状態 ======================= */
+function $(id){ return document.getElementById(id); }
+function esc(t){ return String(t==null?'':t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;'); }
+function track(ev){ try{ if(window.goatcounter&&window.goatcounter.count) window.goatcounter.count({path:ev,event:true}); }catch(e){} }
+var store = { get:function(k,d){ try{ var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } }, set:function(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} } };
+var KEY = L.key, coll = store.get(KEY, {}), spins = store.get('job-gacha-spins', 0);
+var coin = null, busy = false, ans = {}, qi = 0;
+function known(){ return Object.keys(coll).filter(function(id){ return id in IDX; }); }
+function collCount(){ return known().length; }
+function refreshUI(){
+  $('ccount').textContent = collCount();
+  if(coin){ $('coinbox').style.display = 'flex'; $('coinicon').textContent = coin.em; $('coinname').textContent = coin.name; $('mainbtn').textContent = L.spin; $('mainbtn').className = 'btn gold'; $('hint').textContent = L.spinHint; $('tapme').classList.add('on'); }
+  else { $('tapme').classList.remove('on'); $('coinbox').style.display = 'none'; $('mainbtn').textContent = L.make; $('mainbtn').className = 'btn'; $('hint').textContent = L.makeHint; }
+}
+
+/* ======================= コインづくり ======================= */
+var QS = [], lastCoin = null, lastHit = null;
+function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random()*(i+1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function openCoin(){ if(cgBusy || coin) return; ans = {}; qi = 0; QS = shuffle(L.qs.slice()).slice(0, 3); drawCoin(); showQ(); $('p-coin').classList.add('on'); }
+function showQ(){
+  var q = QS[qi]; $('qtitle').textContent = q.q;
+  $('qopts').innerHTML = q.a.map(function(a,i){ return '<button class="opt" data-i="'+i+'"><span>'+a[0]+'</span>'+a[1]+'</button>'; }).join('');
+}
+/* コインのかけら（3つで1枚） */
+function wedge(k){ var a0 = -Math.PI/2 + k*2*Math.PI/3, a1 = a0 + 2*Math.PI/3, r = 54; return 'M60 60 L'+(60+r*Math.cos(a0)).toFixed(2)+' '+(60+r*Math.sin(a0)).toFixed(2)+' A'+r+' '+r+' 0 0 1 '+(60+r*Math.cos(a1)).toFixed(2)+' '+(60+r*Math.sin(a1)).toFixed(2)+' Z'; }
+function drawCoin(){
+  var h = '<defs><radialGradient id="cg" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fffbd0"/><stop offset=".5" stop-color="#ffd23a"/><stop offset="1" stop-color="#c58a00"/></radialGradient></defs>';
+  for(var k = 0; k < 3; k++){
+    var a = -Math.PI/2 + (k + .5)*2*Math.PI/3, ex = 60 + 30*Math.cos(a), ey = 60 + 30*Math.sin(a);
+    if(k < qi){ var q = QS[k], em = q.a[ans[k]][0];
+      h += '<g class="wd'+(k === qi-1 ? '' : '-done')+'"><path d="'+wedge(k)+'" fill="url(#cg)" stroke="#a87000" stroke-width="2"/><text x="'+ex+'" y="'+(ey+7)+'" font-size="20" text-anchor="middle">'+em+'</text></g>'; }
+    else h += '<path d="'+wedge(k)+'" fill="rgba(160,138,112,.12)" stroke="#d8c8a8" stroke-width="2" stroke-dasharray="4 4"/>';
+  }
+  $('cbuild').innerHTML = h;
+}
+var qLock = false, cgBusy = false;
+$('qopts').addEventListener('click', function(e){
+  var b = e.target.closest('.opt'); if(!b || qLock || qi >= QS.length) return;
+  qLock = true; setTimeout(function(){ qLock = false; }, 280);
+  ans[qi] = +b.getAttribute('data-i'); qi++; drawCoin(); tone(700 + qi*180, .12, 'triangle', .12);
+  if(qi < QS.length){ setTimeout(showQ, 260); return; }
+  var key = '' + ans[0] + ans[1] + ans[2];
+  coin = { key: key, em: COINS[key][0], name: COINS[key][1], qs: QS.map(function(q, k){ return [q.k, ans[k]]; }) };
+  setTimeout(function(){ $('p-coin').classList.remove('on'); coinGet(); }, 450);
+});
+$('p-coin').addEventListener('click', function(e){ if(e.target.id === 'p-coin') $('p-coin').classList.remove('on'); });
+/* コインGET！ */
+async function coinGet(){
+  if(cgBusy) return; cgBusy = true;
+  var o = $('coinget'); $('cgimg').src = IMG + 'sfx-get_' + (L.sfx || 'ja') + '.webp'; $('cgcoin').textContent = coin.em; $('cgname').textContent = coin.name;
+  o.classList.add('on'); sGet(); track('gacha-coin');
+  var sp = $('cgcoin').getBoundingClientRect(); spark(sp.left + sp.width/2, sp.top + sp.height/2, 40, ['#ffe36e','#fff3b0','#ffffff','#ffb800'], 9, 60, 8);
+  anim($('cgimg'), [{transform:'scale(.2) rotate(-12deg)', opacity:0},{transform:'scale(1.15) rotate(3deg)', opacity:1, offset:.6},{transform:'scale(1) rotate(0)', opacity:1}], {duration:500, easing:'ease-out'});
+  await anim($('cgcoin'), [{transform:'scale(.2) rotateY(0)'},{transform:'scale(1.1) rotateY(720deg)', offset:.7},{transform:'scale(1) rotateY(720deg)'}], {duration:900, easing:'cubic-bezier(.2,1,.3,1)'});
+  await wait(900);
+  refreshUI();
+  var to = $('coinicon').getBoundingClientRect(), fr = $('cgcoin').getBoundingClientRect();
+  await anim($('cgcoin'), [{transform:'none'},{transform:'translate('+((to.left+to.width/2)-(fr.left+fr.width/2))+'px,'+((to.top+to.height/2)-(fr.top+fr.height/2))+'px) scale(.18)'}], {duration:450, easing:'ease-in', fill:'forwards'});
+  o.classList.remove('on'); $('cgcoin').getAnimations().forEach(function(a){ a.cancel(); });
+  anim($('coinicon'), [{transform:'scale(1.6)'},{transform:'scale(1)'}], {duration:400, easing:'cubic-bezier(.3,1.6,.5,1)'}); sClink(); cgBusy = false;
+}
+function sGet(){ [784,988,1175,1568,1976].forEach(function(f, k){ setTimeout(function(){ tone(f, .28, 'triangle', .13); tone(f*2, .2, 'sine', .04); }, k*90); }); setTimeout(function(){ for(var i = 0; i < 8; i++) setTimeout(function(){ tone(2600 + Math.random()*1800, .08, 'sine', .05); }, i*45); }, 480); }
+function sfxImg(name, x, y, w, ms){
+  var im = document.createElement('img'); im.className = 'sfx'; im.src = IMG + 'sfx-' + name + '_' + (L.sfx || 'ja') + '.webp'; im.style.left = x + 'px'; im.style.top = y + 'px'; im.style.width = w + 'px';
+  document.body.appendChild(im);
+  return anim(im, [{transform:'translate(-50%,-50%) scale(.2) rotate(-15deg)', opacity:0},{transform:'translate(-50%,-50%) scale(1.15) rotate(2deg)', opacity:1, offset:.25},{transform:'translate(-50%,-50%) scale(1)', opacity:1, offset:.75},{transform:'translate(-50%,-60%) scale(1.05)', opacity:0}], {duration:ms || 900, easing:'ease-out'}).then(function(){ im.remove(); });
+}
+
+/* ======================= 抽選 ======================= */
+/* 質問の k は、1つ目の答え・2つ目の答えに合う特徴（タグ）の記号 */
+var VIDEO_W = 18;   /* 動画のある仕事の出やすさ（公開が増えたら下げる。目安は 3 回に 1 回） */
+function pick(videoOnly){
+  var w = [], tot = 0, cc = coin || lastCoin;
+  for(var j = 0; j < AH.length; j++){
+    var h = AH[j], v = h[3] && h[3].v, s = v ? VIDEO_W : videoOnly ? 0 : 1;
+    if(cc && cc.qs) cc.qs.forEach(function(x){ var a = h[2].indexOf(x[0][x[1]]) >= 0, b = h[2].indexOf(x[0][1 - x[1]]) >= 0; if(a !== b) s *= a ? 1.9 : .45; });
+    if(coll[h[4]]) s *= .5;      /* 出たことのある仕事は少し出にくく */
+    w.push(s); tot += s;
+  }
+  var r = Math.random() * tot;
+  for(var k = 0; k < w.length; k++){ r -= w[k]; if(r <= 0 && w[k] > 0) return k; }
+  return AH.length - 1;
+}
+
+/* ======================= ガチャマシン（Blenderで描いた絵を2Dで動かす） ======================= */
+var IMG = L.img || 'gacha-', pending = null, capRar = 4, capState = 0;
+var P = { handle:[.5,.77], slot:[.732,.765], chute:[.5,.905], floor:.985 };
+function $m(){ return $('machine').getBoundingClientRect(); }
+function mpt(p){ var r = $m(); return { x: r.left + r.width*p[0], y: r.top + r.height*p[1] }; }
+function anim(el, kf, o){ return new Promise(function(res){ try{ var a = el.animate(kf, o); a.onfinish = res; }catch(e){ res(); } }); }
+function wait(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* ---- パーティクル（キラキラ・煙） ---- */
+var fx = $('fx'), cx2 = fx.getContext('2d'), parts = [], DPR = Math.min(2, window.devicePixelRatio || 1);
+function fxSize(){ fx.width = innerWidth*DPR; fx.height = innerHeight*DPR; }
+fxSize(); addEventListener('resize', fxSize);
+function spark(x, y, n, col, spd, life, size, kind){
+  for(var i = 0; i < n; i++){ var a = Math.random()*Math.PI*2, v = spd*(.3 + Math.random()*.7);
+    parts.push({ x:x, y:y, vx:Math.cos(a)*v, vy:Math.sin(a)*v - (kind === 'smoke' ? spd*.25 : 0), t:0, life:life*(.6 + Math.random()*.6), s:size*(.5 + Math.random()), c:col[i % col.length], k:kind || 'star' }); }
+}
+var amb = 0;
+function fxLoop(){
+  requestAnimationFrame(fxLoop);
+  amb++; if(false) parts.push({ x:Math.random()*innerWidth, y:innerHeight*(.25 + Math.random()*.6), vx:0, vy:-.25 - Math.random()*.4, t:0, life:160 + Math.random()*120, s:1.5 + Math.random()*2.5, c:'#fff4c0', k:'dot' });
+  cx2.setTransform(DPR,0,0,DPR,0,0); cx2.clearRect(0, 0, innerWidth, innerHeight);
+  parts = parts.filter(function(p){ p.t++; if(p.t > p.life) return false;
+    var q = p.t/p.life; p.x += p.vx; p.y += p.vy;
+    if(p.k === 'smoke'){ p.vx *= .93; p.vy *= .93; cx2.globalAlpha = .85*(1-q); cx2.fillStyle = p.c; cx2.beginPath(); cx2.arc(p.x, p.y, p.s*(1 + q*1.6), 0, 7); cx2.fill(); }
+    else if(p.k === 'dot'){ cx2.globalAlpha = Math.sin(q*Math.PI)*.35; cx2.fillStyle = p.c; cx2.beginPath(); cx2.arc(p.x, p.y, p.s, 0, 7); cx2.fill(); }
+    else { p.vy += .12; p.vx *= .98; cx2.globalAlpha = 1-q; cx2.fillStyle = p.c; star(p.x, p.y, p.s*(1-q*.5), p.t*.1); }
+    return true; });
+  cx2.globalAlpha = 1;
+}
+function star(x, y, r, rot){ cx2.beginPath(); for(var i = 0; i < 8; i++){ var a = rot + i*Math.PI/4, rr = i % 2 ? r*.38 : r; cx2.lineTo(x + Math.cos(a)*rr, y + Math.sin(a)*rr); } cx2.closePath(); cx2.fill(); }
+requestAnimationFrame(fxLoop);
+function flash(ms, op){ return anim($('flash'), [{opacity:op||1},{opacity:0}], {duration:ms||500, easing:'ease-out'}); }
+
+/* ---- 回す ---- */
+var RCOL = ['#ff3b6b','#ffc21a','#8a4dff','#1f9dff','#35c26a'], RSPK = [['#ff4fd8','#ffe36e','#3be0ff','#fff'],['#ffe36e','#fff3b0','#ffb800'],['#c9a8ff','#fff'],['#9fd6ff','#fff'],['#bdf0c8','#fff']];
+function startSpin(){
+  if(busy || cgBusy) return; if(!coin){ openCoin(); return; }
+  spins++; store.set('job-gacha-spins', spins);
+  go();
+  function go(){ busy = true; track('gacha-spin'); pending = pick(); $('mainbtn').disabled = true; $('hint').textContent = ''; $('tapme').classList.remove('on'); run(); }
+}
+async function run(){
+  var rar = AH[pending][6];
+  /* コインが飛んで入る */
+  var from = $('coinicon').getBoundingClientRect(), to = mpt(P.slot), c = document.createElement('div');
+  c.className = 'coinfly'; c.textContent = coin.em; document.body.appendChild(c);
+  var fx0 = from.left + from.width/2, fy0 = from.top + from.height/2, mx = (fx0 + to.x)/2, my = Math.min(fy0, to.y) - 120;
+  await anim(c, [{transform:'translate('+fx0+'px,'+fy0+'px) rotateY(0) scale(1)'},{transform:'translate('+mx+'px,'+my+'px) rotateY(540deg) scale(1.25)', offset:.5},{transform:'translate('+to.x+'px,'+to.y+'px) rotateY(1080deg) scale(.35)'}], {duration:700, easing:'ease-in'});
+  c.remove(); sClink(); anim($('slotglow'), [{opacity:1},{opacity:0}], {duration:600});
+  lastCoin = coin; coin = null; refreshUI(); $('coinbox').style.display = 'none'; $('mainbtn').style.visibility = 'hidden'; $('hint').textContent = '';
+  await wait(250);
+  /* ハンドルを回す（ガチャ、ガチャ） */
+  $('machine').classList.add('shake'); sCrank();
+  var hp = mpt(P.handle), mw = $m().width; sfxImg('clunk', hp.x + mw*.28, hp.y - mw*.18, mw*.5, 650); setTimeout(function(){ sfxImg('clunk', hp.x - mw*.26, hp.y - mw*.3, mw*.5, 650); }, 700);
+  await anim($('himg'), [{transform:'rotate(0)'},{transform:'rotate(200deg)', offset:.45},{transform:'rotate(180deg)', offset:.55},{transform:'rotate(380deg)', offset:.92},{transform:'rotate(360deg)'}], {duration:1500, easing:'ease-in-out'});
+  $('machine').classList.remove('shake');
+  /* 動画のある仕事だけ、金のカプセルに変わる。ほかは分野の色のまま（仕事に優劣は付けない） */
+  var start = rar === 1 ? 3 : rar, seq = []; seq.push(start); if(rar !== start) seq.push(rar);
+  await dropCap(seq[0]);
+  await wait(120); await tanTan(seq.length > 1);
+  for(var k = 1; k < seq.length; k++){ await rankUp(seq[k]); if(k < seq.length - 1){ await wait(100); await tanTan(true); } }
+  if(seq.length === 1){ var c0 = { x: innerWidth/2, y: innerHeight*.47 }; spark(c0.x, c0.y, 18, RSPK[rar], 6, 45, 6); tone(660, .3, 'triangle', .12); }
+  capState = 1; $('tapcap').textContent = L.open; $('tapcap').style.display = 'block';
+}
+function setCap(r){ capRar = r; $('capw').classList.toggle('rb', r === 0); $('capimg').src = IMG + 'cap' + r + '.webp'; $('capw').style.setProperty('--ac', RCOL[r]); }
+function capT(x, y, s, rot){ var S = parseFloat(getComputedStyle($('capw')).width); return 'translate('+(x - S/2)+'px,'+(y - S/2)+'px) scale('+s+') rotate('+(rot||0)+'deg)'; }
+async function dropCap(r){
+  var w = $('capw'), cs = Math.min(innerWidth*.5, 230); w.style.setProperty('--cs', cs + 'px');
+  setCap(r); $('captop').style.display = $('capbot').style.display = 'none'; $('capimg').style.display = 'block';
+  w.classList.remove('glow'); w.style.display = 'block';
+  var mr = $m(), ch = mpt(P.chute), s0 = (mr.width*.2)/cs, fy = mr.top + mr.height*P.floor - mr.width*.1;
+  sDrop();
+  await anim(w, [{transform:capT(ch.x, ch.y, s0*.7, 0), opacity:0},{transform:capT(ch.x, ch.y + 10, s0, 40), opacity:1, offset:.2},{transform:capT(ch.x + 30, fy, s0, 160), offset:.55},{transform:capT(ch.x + 50, fy - 40, s0, 230), offset:.72},{transform:capT(ch.x + 60, fy, s0, 300), offset:.86},{transform:capT(ch.x + 64, fy - 8, s0, 330), offset:.93},{transform:capT(ch.x + 66, fy, s0, 360)}], {duration:1100, easing:'ease-in', fill:'forwards'});
+  setTimeout(function(){ tone(260, .08, 'sine', .12); }, 600); setTimeout(function(){ tone(300, .06, 'sine', .08); }, 950);
+  await wait(120); $('dim').classList.add('on'); document.body.classList.add('focus');
+  var cx = innerWidth/2, cy = innerHeight*.47;
+  await anim(w, [{transform:capT(ch.x + 66, fy, s0, 360)},{transform:capT(cx, cy, 1.08, 350), offset:.8},{transform:capT(cx, cy, 1, 360)}], {duration:700, easing:'cubic-bezier(.3,1.3,.5,1)', fill:'forwards'});
+  w.style.transform = capT(cx, cy, 1, 0); w.getAnimations().forEach(function(a){ a.cancel(); });
+  w.classList.add('glow'); spark(cx, cy, 16, RSPK[r], 5, 40, 6);
+  w.animate([{transform:capT(cx, cy, 1, -4)},{transform:capT(cx, cy, 1.03, 4)},{transform:capT(cx, cy, 1, -4)}], {duration:1400, iterations:Infinity, easing:'ease-in-out'});
+}
+async function tanTan(up){
+  var w = $('capw');
+  for(var i = 0; i < 3; i++){ tone(520 + i*130 + (up ? 0 : 0), .1, 'square', .07); tone(1040 + i*260, .08, 'triangle', .05);
+    await anim(w, [{filter:'brightness(1)'},{filter:'brightness('+(1.4 + i*.4)+') drop-shadow(0 0 '+(10 + i*10)+'px #fff)'},{filter:'brightness(1)'}], {duration:190}); await wait(45); }
+}
+async function rankUp(r){
+  var w = $('capw'), cx = innerWidth/2, cy = innerHeight*.47;
+  flash(450, .9); setCap(r); spark(cx, cy, 34, RSPK[r], 9, 55, 8); tone(880 + (3-r)*220, .35, 'triangle', .14); tone(1320 + (3-r)*330, .3, 'sine', .08);
+  sfxImg('up', cx, cy - Math.min(innerWidth*.5, 230)*.75, Math.min(innerWidth*.8, 380), 750);
+  await anim(w, [{filter:'brightness(2.5)'},{filter:'brightness(1)'}], {duration:320});
+}
+async function openCapsule(){
+  if(capState !== 1) return; capState = 2; $('tapcap').style.display = 'none';
+  var w = $('capw'), cx = innerWidth/2, cy = innerHeight*.47, rar = AH[pending][6];
+  w.getAnimations().forEach(function(a){ a.cancel(); }); w.style.transform = capT(cx, cy, 1, 0);
+  for(var i = 0; i < 3; i++){ tone(320 + i*60, .05, 'square', .07); await anim(w, [{transform:capT(cx, cy, 1, 0)},{transform:capT(cx, cy, 1.04, -10)},{transform:capT(cx, cy, 1.04, 10)},{transform:capT(cx, cy, 1, 0)}], {duration:260}); await wait(rar <= 1 ? 150 : 70); }
+  /* パカッ → ボワン */
+  $('captop').src = IMG + 'cap' + capRar + '_top.webp'; $('capbot').src = IMG + 'cap' + capRar + '_bot.webp';
+  $('capimg').style.display = 'none'; $('captop').style.display = $('capbot').style.display = 'block';
+  sPop(rar); flash(500, .95); sfxImg('pop', cx, cy, Math.min(innerWidth*.95, 460), 1100);
+  spark(cx, cy, 26, ['#ffffff','#fff8e6','#f3ecff'], 6, 70, 26, 'smoke'); spark(cx, cy, 40, RSPK[rar], 10, 60, 9);
+  anim($('captop'), [{transform:'none', opacity:1},{transform:'translate(-40%,-90%) rotate(-50deg)', opacity:0}], {duration:600, easing:'ease-out', fill:'forwards'});
+  await anim($('capbot'), [{transform:'none', opacity:1},{transform:'translate(30%,70%) rotate(30deg)', opacity:0}], {duration:600, easing:'ease-out', fill:'forwards'});
+  w.style.display = 'none'; w.classList.remove('glow'); $('dim').classList.remove('on'); document.body.classList.remove('focus');
+  showResult(); capState = 0;
+  $('coinbox').style.display = ''; refreshUI();
+}
+$('capw').addEventListener('click', openCapsule);
+$('himg').addEventListener('click', function(){ ac(); if(!busy && coin) startSpin(); });
+/* ---- 効果音（WebAudio。最初のタップで有効になる） ---- */
+var AC = null;
+var MASTER = null;
+function ac(){ try{ if(!AC){ AC = new (window.AudioContext || window.webkitAudioContext)(); MASTER = AC.createGain(); MASTER.gain.value = .45; MASTER.connect(AC.destination); } if(AC.state === 'suspended') AC.resume(); }catch(e){} return AC; }
+function tone(f, d, type, vol, slide){ var a = ac(); if(!a) return; var o = a.createOscillator(), g = a.createGain(), t = a.currentTime; o.type = type || 'sine'; o.frequency.setValueAtTime(f, t); if(slide) o.frequency.exponentialRampToValueAtTime(slide, t + d); g.gain.setValueAtTime(vol || .15, t); g.gain.exponentialRampToValueAtTime(.001, t + d); o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + d); }
+function sClink(){ tone(1800, .12, 'triangle', .12); setTimeout(function(){ tone(2400, .18, 'triangle', .1); }, 70); }
+function sCrank(){ for(var i = 0; i < 6; i++) setTimeout(function(){ tone(220, .05, 'square', .06); }, i*170); }
+function sDrop(){ tone(500, .25, 'sine', .15, 140); setTimeout(function(){ tone(300, .12, 'sine', .1, 200); }, 260); }
+function sPop(rar){ var a = ac(); if(!a) return; boom(a); var n = a.sampleRate * .35, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for(var i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 2); var src = a.createBufferSource(), g = a.createGain(); src.buffer = buf; g.gain.value = .35; src.connect(g); g.connect(MASTER); src.start();
+  var notes = rar === 0 ? [523,659,784,1047,1319] : rar === 1 ? [523,659,784,1047] : [523,784]; notes.forEach(function(f, k){ setTimeout(function(){ tone(f, .25, 'triangle', .12); }, 120 + k*110); }); }
+function boom(a){ var t = a.currentTime, o = a.createOscillator(), g = a.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(160, t); o.frequency.exponentialRampToValueAtTime(38, t + .55); g.gain.setValueAtTime(.55, t); g.gain.exponentialRampToValueAtTime(.001, t + .6); o.connect(g); g.connect(MASTER); o.start(t); o.stop(t + .6);
+  var n = a.sampleRate * .6, buf = a.createBuffer(1, n, a.sampleRate), d = buf.getChannelData(0); for(var i = 0; i < n; i++) d[i] = (Math.random()*2-1) * Math.pow(1 - i/n, 3);
+  var src = a.createBufferSource(), f = a.createBiquadFilter(), g2 = a.createGain(); src.buffer = buf; f.type = 'lowpass'; f.frequency.setValueAtTime(2400, t); f.frequency.exponentialRampToValueAtTime(300, t + .5); g2.gain.value = .5; src.connect(f); f.connect(g2); g2.connect(MASTER); src.start(t); }
+function toast(t){ var el = $('toast'); el.textContent = t; el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); }, 900); }
+
+/* ======================= バッジ・称号 ======================= */
+var TIER_N = [3, 10, 25], TIER_EM = ['🥉','🥈','🥇','👑'];
+function daiStats(){ var got = {}, tot = {}; AH.forEach(function(h, j){ if(!L.allow(j)) return; tot[h[1]] = (tot[h[1]]||0) + 1; if(coll[h[4]]) got[h[1]] = (got[h[1]]||0) + 1; }); return {got:got, tot:tot}; }
+function tierOf(g, t){ if(!g) return -1; if(g >= t) return 3; for(var k = 2; k >= 0; k--) if(g >= Math.min(TIER_N[k], t)) return k; return -1; }
+function rankOf(n){ var r = L.ranks[0][1]; L.ranks.forEach(function(x){ if(n >= x[0]) r = x[1]; }); return r; }
+
+/* ======================= 結果 ======================= */
+function catUrl(n){ return 'https://www.google.com/search?q=' + encodeURIComponent(n + ' 仕事内容 なるには'); }
+function vUrl(v){ return 'https://www.youtube.com/watch?v=' + v; }
+function showResult(again){
+  var j = pending, h = AH[j], id = h[4], e = h[3], vid = e && e.v, isNew = !coll[id], gotb = '';
+  if(again !== true){
+    var st0 = daiStats(), t0 = tierOf(st0.got[h[1]], st0.tot[h[1]]), r0 = rankOf(collCount());
+    coll[id] = (coll[id] || 0) + 1; store.set(KEY, coll); refreshUI();
+    var st1 = daiStats(), t1 = tierOf(st1.got[h[1]], st1.tot[h[1]]), r1 = rankOf(collCount());
+    gotb = (t1 > t0 ? '<div class="getb">'+TIER_EM[t1]+' '+esc(L.badgeGot(h[1], L.tiers[t1]))+'</div>' : '') + (r1 !== r0 ? '<div class="getb">🎖️ '+esc(r1)+'</div>' : '');
+    if(gotb) setTimeout(function(){ [784,988,1175,1568].forEach(function(f,k){ setTimeout(function(){ tone(f, .3, 'square', .06); }, k*130); }); }, 900);
+    addRecent(id, h[6]);
+  } else isNew = false;
+  var em = DAI_EM[h[1]] || '💼', col = DAI_COL[h[1]] || '#888', n = h[0].length, others = [];
+  for(var t = 0; t < 30 && others.length < 3; t++){ var o = pick(true); if(o !== j && others.indexOf(o) < 0) others.push(o); }
+  var tags = h[2].replace('n', '').split('').map(function(c){ return TAGN[c]; }).filter(Boolean);
+  $('rescard').innerHTML = '<div class="hcard" style="--rc:'+col+'">'+(vid ? '<div class="holo"></div>' : '')+'<div class="hc-in"><div class="hc-top"><span class="rar" style="background:'+col+'">'+em+' '+esc(h[1])+'</span><span class="hc-no">'+(isNew ? '<span class="newtag">'+L.newt+'</span>' : '')+'</span></div>'
+    + (e && e.img ? '<div class="hc-pic"><img src="'+esc(e.img)+'" alt=""></div>' : '<div style="font-size:64px;text-align:center;line-height:1.3">'+em+'</div>')
+    + '<div class="hc-name" style="font-size:'+(n > 14 ? 24 : n > 9 ? 28 : 34)+'px">'+esc(h[0])+'</div>'
+    + (h[5] ? '<div class="hc-genre">'+esc(h[5])+'</div>' : '')
+    + '<div class="tagsr">'+tags.map(function(x){ return '<span>'+esc(x)+'</span>'; }).join('')+'</div>'
+    + (e && e.lead ? '<p class="hdesc2">'+esc(e.lead)+'</p>' : '')
+    + '</div></div>'
+    + (vid ? '<a class="act a-vid" href="'+vUrl(esc(e.v))+'" target="_blank" rel="noopener">▶ 5分の動画でのぞいてみる</a>' : '<p class="small">この仕事の動画は、'+(e ? '準備中です。' : 'まだありません。')+'</p>')
+    + '<a class="act a-more" href="'+esc(catUrl(h[0]))+'" target="_blank" rel="noopener">🔎 仕事内容・なり方を調べる</a>'
+    + '<a class="act a-x" href="https://twitter.com/intent/tweet?text='+encodeURIComponent(L.shareText(h[0]))+'&url='+encodeURIComponent('https://doushimasho.github.io/shokugyo-gacha/')+'" target="_blank" rel="noopener">𝕏 でシェア</a>'
+    + (others.length ? '<div class="more3"><p>動画で見られる仕事</p>'+others.map(function(o){ return '<a href="'+vUrl(esc(AH[o][3].v))+'" target="_blank" rel="noopener">'+(DAI_EM[AH[o][1]]||'')+' '+esc(AH[o][0])+'</a>'; }).join('')+'</div>' : '')
+    + gotb;
+  $('p-res').classList.add('on'); $('ressheet').scrollTop = 0; busy = false; $('mainbtn').disabled = false; $('mainbtn').style.visibility = 'visible';
+}
+function view(id){ if(busy || !(id in IDX)) return; pending = IDX[id]; $('p-coll').classList.remove('on'); showResult(true); }
+document.addEventListener('click', function(ev){ var b = ev.target.closest('[data-job]'); if(b) view(b.getAttribute('data-job')); });
+$('again').addEventListener('click', function(){ $('p-res').classList.remove('on'); openCoin(); });
+$('rclose').addEventListener('click', function(){ $('p-res').classList.remove('on'); });
+$('what').addEventListener('click', function(){ $('p-what').classList.add('on'); });
+$('wclose').addEventListener('click', function(){ $('p-what').classList.remove('on'); });
+
+/* ======================= 最近出た仕事 ======================= */
+var RKEY = L.key + '-recent', recent = store.get(RKEY, []);
+function addRecent(id, r){ recent = recent.filter(function(x){ return x[0] !== id; }); recent.unshift([id, r]); recent = recent.slice(0, 12); store.set(RKEY, recent); drawRecent(); }
+function drawRecent(){ recent = recent.filter(function(x){ return x[0] in IDX; }); $('recent').innerHTML = recent.length ? '<span class="rl">'+L.recent+'</span>' + recent.map(function(x){ return '<button class="lk" data-job="'+esc(x[0])+'" style="--rc:'+RCOL[x[1]]+'"><img src="'+IMG+'cap'+x[1]+'.webp" alt="">'+esc(AH[IDX[x[0]]][0])+'</button>'; }).join('') : ''; }
+
+/* ======================= コレクション ======================= */
+function openColl(){
+  var ids = known().sort(function(a,b){ return IDX[a] - IDX[b]; }), n = ids.length, all = AH.length;
+  $('crank').innerHTML = '<span class="rank">🎖️ '+esc(rankOf(n))+'</span>';
+  $('ctext').textContent = L.coll(n); $('cbari').style.width = (n*100/all) + '%';
+  $('crar').innerHTML = '<span>🎬 動画つき '+ids.filter(function(id){ var e = AH[IDX[id]][3]; return e && e.v; }).length+'</span>';
+  var st = daiStats();
+  $('cdai').innerHTML = Object.keys(st.tot).map(function(d){ var t = tierOf(st.got[d], st.tot[d]); return '<div class="dai"><span>'+(DAI_EM[d]||'')+' '+d+' <span class="badge">'+(t >= 0 ? TIER_EM[t] : '')+'</span></span><b>'+(st.got[d]||0)+' / '+st.tot[d]+'</b></div>'; }).join('');
+  $('cgrid').innerHTML = n ? ids.map(function(id){ var h = AH[IDX[id]]; return '<button class="citem lk" data-job="'+esc(id)+'" style="border-color:'+DAI_COL[h[1]]+'"><span>'+(DAI_EM[h[1]]||'💼')+'</span>'+esc(h[0])+(h[3] && h[3].v ? ' 🎬' : '')+'</button>'; }).join('') : '<p class="sub" style="grid-column:1/-1">'+L.collNone+'</p>';
+  $('cshot').style.display = n ? 'block' : 'none'; $('cimg').style.display = 'none'; $('cimghint').style.display = 'none';
+  $('p-coll').classList.add('on'); track('gacha-coll');
+}
+/* コレクションを1枚の画像にする */
+function collImage(){
+  var W = 1080, H = 1350, c = document.createElement('canvas'); c.width = W; c.height = H; var x = c.getContext('2d');
+  var F = '"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif';
+  function fit(t, px, maxW, wt){ for(; px > 18; px -= 2){ x.font = wt + ' ' + px + 'px ' + F; if(x.measureText(t).width <= maxW) return t; } while(t.length > 2 && x.measureText(t + '…').width > maxW) t = t.slice(0, -1); return t + '…'; }
+  var g = x.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#2a1660'); g.addColorStop(1, '#5b2a8c'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+  x.textAlign = 'center'; x.fillStyle = '#ffe36e'; x.font = '900 64px ' + F; x.fillText('🎰 ' + L.imgTitle, W/2, 110);
+  var ids = known(), n = ids.length, all = +$('ctotal').textContent;
+  x.fillStyle = '#fff'; x.font = '900 120px ' + F; x.fillText(n + ' / ' + all, W/2, 260);
+  x.fillStyle = '#6b3fb0'; x.beginPath(); x.roundRect ? x.roundRect(W/2-260, 290, 520, 76, 38) : x.rect(W/2-260, 290, 520, 76); x.fill();
+  x.fillStyle = '#fff'; x.font = '900 44px ' + F; x.fillText('🎖️ ' + rankOf(n), W/2, 344);
+  var st = daiStats(), ds = Object.keys(st.tot), cw = W/4, ch = 118, y0 = 400;
+  ds.forEach(function(d, k){ var cx = (k%4)*cw + cw/2, cy = y0 + Math.floor(k/4)*ch, t = tierOf(st.got[d], st.tot[d]);
+    x.fillStyle = 'rgba(255,255,255,.1)'; x.fillRect(cx - cw/2 + 8, cy, cw - 16, ch - 12);
+    x.font = '44px ' + F; x.fillStyle = '#fff'; x.fillText((DAI_EM[d]||'') + (t >= 0 ? TIER_EM[t] : ''), cx, cy + 50);
+    x.fillStyle = '#e7dcff'; x.fillText(fit(L.dai(d) + ' ' + (st.got[d]||0) + '/' + st.tot[d], 26, cw - 28, '700'), cx, cy + 92); });
+  var yr = y0 + Math.ceil(ds.length/4)*ch + 40;
+  var top = recent.map(function(x){ return x[0]; }).slice(0, 6);
+  x.fillStyle = '#ffe36e'; x.font = '900 40px ' + F; x.fillText('★ ' + L.imgRare + ' ★', W/2, yr);
+  x.fillStyle = '#fff';
+  top.forEach(function(id, k){ x.fillText(fit(DAI_EM[AH[IDX[id]][1]] + ' ' + AH[IDX[id]][0], 34, W/2 - 40, '700'), (k%2 ? W*3/4 : W/4), yr + 60 + Math.floor(k/2)*52); });
+  x.fillStyle = '#cdbdf5'; x.fillText(fit(L.t.quote.replace(/<br>/g, ' '), 30, W - 60, '700'), W/2, H - 90); x.font = '700 30px ' + F;
+  x.fillText('職業ずかんをのぞいてみよう', W/2, H - 44);
+  return c;
+}
+$('cshot').addEventListener('click', function(){ $('cimg').src = collImage().toDataURL('image/png'); $('cimg').style.display = 'block'; $('cimghint').style.display = 'block'; });
+$('collbtn').addEventListener('click', openColl);
+$('cclose').addEventListener('click', function(){ $('p-coll').classList.remove('on'); });
+
+$('mainbtn').addEventListener('click', function(){ ac(); coin ? startSpin() : openCoin(); });
+[].forEach.call(document.querySelectorAll('[data-t]'), function(el){ var k = el.getAttribute('data-t'); if(L.t[k]) el.innerHTML = L.t[k]; });
+$('brand').setAttribute('href', L.home);
+$('ctotal').textContent = AH.length; 
+refreshUI();
+$('mimg').src = IMG + 'machine.webp'; $('himg').src = IMG + 'handle.webp'; $('logo').src = IMG + 'logo_' + (L.sfx || 'ja') + '.webp'; $('mplateimg').src = IMG + 'plate_' + (L.sfx || 'ja') + '.webp'; drawRecent();
+(function(){ var h = ''; for(var i = 0; i < 9; i++){ var sz = 34 + Math.random()*40, left = (i % 2 ? 72 : 2) + Math.random()*24, top = 18 + Math.random()*62; h += '<img class="fcap" src="'+IMG+'cap'+(i % 5)+'.webp" alt="" style="width:'+sz+'px;left:'+left+'%;top:'+top+'%;animation-delay:'+(-Math.random()*9)+'s;animation-duration:'+(7 + Math.random()*5)+'s">'; } $('fcaps').innerHTML = h; })();
+track('gacha-open');
+</script>
+</body>
+</html>

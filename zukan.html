@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>職業ずかん一覧｜1,000をこえる仕事を分野ごとに</title>
+<link rel="canonical" href="https://doushimasho.github.io/shokugyo-gacha/zukan.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://doushimasho.github.io/shokugyo-gacha/zukan.html">
+<meta property="og:image" content="https://doushimasho.github.io/shokugyo-gacha/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="favicon.png">
+<meta name="description" content="1,000をこえる仕事を、医療・ゲーム・アートなど分野ごとにさがせる図鑑。動画のある仕事は、仕事内容・なり方・1日の流れを5分で見られます。">
+<meta property="og:title" content="職業ずかん一覧">
+<meta property="og:description" content="1,000をこえる仕事を、医療・ゲーム・アートなど分野ごとにさがせる図鑑。動画のある仕事は、仕事内容・なり方・1日の流れを5分で見られます。">
+<meta name="claude:search" content="YouTube チャンネル「職業ずかんをのぞいてみよう」の図鑑サイト。1,000 をこえる仕事を分野ごとの番号付きの図鑑にし、動画になった仕事はカードが色づいて動画へ飛べる。仕事ガチャを回すと出た仕事が自分の図鑑に登録される。名前や分野、タグでさがせる、集めていく職業カタログ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+JP:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F7F1E5,#141a2b);--card:light-dark(#fff,#1e2740);--ink:light-dark(#1E2B4A,#eef1f7);--mut:light-dark(#6b7080,#a3abc0);--line:light-dark(#e3dccd,#2f3a58);--navy:#1E2B4A;--or:#E07A2E;--ghost:light-dark(#e9e4d8,#2a3350)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.r{font-family:"Zen Maru Gothic","Noto Sans JP",sans-serif}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--or);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--navy);color:#fff}
+.hero .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center;padding-top:48px;padding-bottom:56px}
+.brand{display:inline-flex;align-items:center;gap:10px;background:var(--or);border-radius:999px;padding:6px 18px 6px 10px;font-weight:900;font-family:"Zen Maru Gothic";font-size:15px}
+.lens{width:22px;height:22px;border:4px solid #fff;border-radius:50%;position:relative}.lens::after{content:"";position:absolute;width:9px;height:4px;background:#fff;right:-8px;bottom:-4px;transform:rotate(45deg);border-radius:2px}
+.hero h1{font-size:clamp(36px,6vw,52px);line-height:1.05;margin:18px 0 12px;font-weight:900}
+.hero p{color:#cfd6e6;margin:0 0 24px;max-width:34em}
+.meter{display:flex;align-items:baseline;gap:10px;font-family:"Zen Maru Gothic";font-weight:900}
+.meter b{font-size:56px;color:var(--or);line-height:1}.meter span{font-size:20px}
+.bar{height:12px;background:#2f3d63;border-radius:99px;margin:10px 0 6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--or);border-radius:99px}
+.small{font-size:13px;color:#aab3c8}
+.book{background:#fff;color:var(--navy);border-radius:22px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:18px;box-shadow:0 18px 0 #0f1830;position:relative}
+.book::before{content:"";position:absolute;left:50%;top:14px;bottom:14px;border-left:2px dashed #e3dccd}
+.plate{aspect-ratio:1;border-radius:18px;display:grid;place-items:center;color:#fff;font-family:"Zen Maru Gothic";font-weight:900;font-size:64px}
+.book h3{margin:4px 0;font-size:24px;line-height:1.2}.book .no{font-family:"Zen Maru Gothic";font-weight:900;color:var(--or)}
+.book .lead{font-size:14px;color:#4a5370}
+@media(max-width:820px){.hero .w{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+ <div class="w">
+  <div>
+   <span class="brand"><span class="lens"></span>職業ずかんをのぞいてみよう</span>
+   <h1>世の中の仕事を、<br>1 種ずつ図鑑に。</h1>
+   <p>中身・なり方・お給料・現場の声を、5 分の動画で紹介しています。動画になった仕事は、カードに色がつきます。</p>
+   <div class="meter"><b id="nFound">0</b><span>種 見つけた ／ <span id="nAll">0</span> 種</span></div>
+   <div class="bar"><i id="pFound" style="width:0"></i></div>
+   <div class="small">毎日ふえていきます</div>
+  </div>
+  <div class="book" id="feature" aria-live="polite"></div>
+ </div>
+</header>
+
+<style>
+.gacha{background:var(--or);color:#fff}
+.gacha .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:32px;align-items:center;padding-top:36px;padding-bottom:36px}
+.gacha h2{font-size:clamp(28px,4vw,40px);line-height:1.1;margin:0 0 8px;font-weight:900}
+.gacha p{margin:0 0 16px}
+.spin{border:0;background:var(--navy);color:#fff;font:900 20px "Zen Maru Gothic";border-radius:999px;padding:16px 36px;cursor:pointer;min-height:56px;box-shadow:0 6px 0 #0f1830}
+.spin:active{transform:translateY(4px);box-shadow:0 2px 0 #0f1830}
+.mine{font-family:"Zen Maru Gothic";font-weight:900;margin-top:14px}.mine b{font-size:28px}
+.stage{min-height:260px;display:grid;place-items:center}
+.cap{width:170px;height:170px;border-radius:50%;background:linear-gradient(#fff 0 50%,var(--navy) 50%);border:8px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.18)}
+.cap.go{animation:shake .9s ease-in-out}
+@keyframes shake{0%,100%{transform:rotate(0)}20%{transform:rotate(-14deg)}40%{transform:rotate(12deg)}60%{transform:rotate(-8deg)}80%{transform:rotate(5deg)}}
+.got{background:#fff;color:var(--navy);border-radius:20px;padding:16px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;width:100%;max-width:520px;animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.8);opacity:0}to{transform:none;opacity:1}}
+.got .pl{aspect-ratio:1;border-radius:14px;display:grid;place-items:center;color:#fff;font:900 48px "Zen Maru Gothic";overflow:hidden}
+.got h3{margin:2px 0;font-size:24px}.new{background:#B23A48;color:#fff;border-radius:8px;padding:2px 8px;font-size:12px;font-weight:900}
+@media(max-width:820px){.gacha .w{grid-template-columns:1fr}}
+</style>
+<section class="gacha" aria-label="職業ガチャ">
+ <div class="w">
+  <div>
+   <h2>職業ガチャを回す</h2>
+   <p>1,000 をこえる仕事の中から、1 つがカプセルで出てきます。出た仕事は「あなたの図鑑」に入ります。</p>
+   <a class="spin" href="./" style="display:inline-block;text-decoration:none">ガチャを回しに行く</a>
+   <div class="mine">あなたの図鑑 <b id="nMine">0</b> 種</div>
+  </div>
+  <div class="stage"><img src="ogp.png" alt="" style="width:100%;max-width:520px;border-radius:20px"></div>
+ </div>
+</section>
+
+<style>
+.tools{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tools .w{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding-top:12px;padding-bottom:12px}
+.tools input{flex:1 1 220px;border:2px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card);color:var(--ink);min-height:44px}
+.tools select{border:2px solid var(--line);border-radius:12px;padding:10px;background:var(--card);color:var(--ink);min-height:44px}
+.tog{white-space:nowrap;display:flex;align-items:center;gap:6px;font-weight:700;min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 20px 12px;max-width:1240px;margin:0 auto;scrollbar-width:thin}
+.chip{flex:none;border:0;border-radius:999px;padding:8px 16px;font-weight:700;cursor:pointer;background:var(--ghost);color:var(--ink);min-height:40px}
+.chip[aria-pressed=true]{color:#fff}
+</style>
+<nav class="tools" aria-label="さがす">
+ <div class="w">
+  <input id="q" type="search" placeholder="仕事の名前でさがす（例: 薬剤師、ゲーム）" aria-label="仕事の名前でさがす">
+  <select id="tag" aria-label="タグでしぼる"><option value="">タグ: すべて</option></select>
+  <label class="tog"><input type="checkbox" id="only"> 動画のある仕事だけ</label>
+  <label class="tog"><input type="checkbox" id="mineOnly"> あなたの図鑑だけ</label>
+ </div>
+ <div class="chips" id="chips"></div>
+</nav>
+
+<style>
+main{padding:24px 0 60px}
+.sum{color:var(--mut);font-size:14px;margin:0 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.card{background:var(--card);border-radius:18px;padding:12px;border:2px solid var(--line);display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left;color:var(--ink);font:inherit}
+.card .pl{aspect-ratio:4/3;border-radius:12px;display:grid;place-items:center;color:#fff;font-family:"Zen Maru Gothic";font-weight:900;font-size:44px}
+.card .no{font-size:12px;color:var(--mut);font-weight:700}
+.card .nm{font-family:"Zen Maru Gothic";font-weight:900;font-size:18px;line-height:1.25}
+.card .tg{font-size:13px;color:var(--mut)}
+.pl,.plate{overflow:hidden}.card .pl img,.plate img,.dl .pl img{max-width:80%;max-height:84%;width:auto;height:auto;object-fit:contain;background:#fff;border-radius:16px;padding:6px}
+.plate{aspect-ratio:1;max-height:320px}
+.card.off .pl{background:var(--ghost)!important;color:var(--mut)}
+.card.off .nm{color:var(--mut)}
+.st{font-size:12px;font-weight:900;border-radius:8px;padding:2px 8px;align-self:flex-start}
+.st.v{background:var(--or);color:#fff}.mk{position:absolute;top:8px;right:8px;background:#B23A48;color:#fff;font-size:11px;font-weight:900;border-radius:6px;padding:1px 6px}.card{position:relative}.st.s{background:var(--navy);color:#fff}.st.x{background:#B23A48;color:#fff}
+.more{white-space:nowrap;display:block;margin:24px auto 0;border:0;background:var(--navy);color:#fff;border-radius:999px;padding:12px 28px;font-weight:900;cursor:pointer;min-height:44px}
+</style>
+<main class="w">
+ <p class="sum" id="sum"></p>
+ <div class="grid" id="grid"></div>
+ <button class="more" id="more" hidden>もっと見る</button>
+</main>
+
+<style>
+dialog{border:0;border-radius:22px;padding:0;max-width:560px;width:calc(100% - 32px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgba(15,24,48,.6)}
+.dl{padding:22px}.dl .pl{height:160px;border-radius:16px;display:grid;place-items:center;color:#fff;font-family:"Zen Maru Gothic";font-weight:900;font-size:72px}
+.dl h3{font-size:28px;margin:12px 0 2px;line-height:1.2}.dl .tags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.dl .tags span{background:var(--ghost);border-radius:999px;padding:3px 10px;font-size:13px}
+.go{display:inline-flex;align-items:center;gap:8px;background:var(--or);color:#fff;text-decoration:none;font-weight:900;border-radius:999px;padding:12px 22px;min-height:44px}
+.x{float:right;border:0;background:var(--ghost);color:var(--ink);border-radius:999px;width:44px;height:44px;font-size:20px;cursor:pointer}
+</style>
+<dialog id="dlg"><div class="dl" id="dl"></div></dialog>
+
+<style>
+footer{background:var(--navy);color:#cfd6e6;font-size:14px}
+footer .w{padding-top:28px;padding-bottom:28px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
+<footer><div class="w"><span>職業ずかんをのぞいてみよう ― 公的なデータや調査をもとに作っています。現場の声はコメントで。</span><span>番外編は、作品の中の仕事から現実の仕事へつなぐ回です。</span></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,F={},T={},field='',shown=120;
+let MINE=new Set();try{MINE=new Set(Object.keys(JSON.parse(localStorage.getItem('job-gacha-coll')||'{}')))}catch(e){}
+const saveMine=()=>{$('#nMine').textContent=MINE.size};
+const first=f=>(F[f]?.name||'').slice(0,1);
+const no=j=>{const p=j.id.split('-');return 'No.'+String(+p[p.length-1]).padStart(3,'0')};
+function status(e){if(!e)return '';if(e.video)return '<span class="st v">▶ 動画あり</span>';return e.extra?'<span class="st x">番外編・近日公開</span>':'<span class="st s">近日公開</span>'}
+function card(j){const e=j.e,c=F[j.f]?.color||'#888';
+ return `<button class="card ${e?'':'off'}" data-id="${esc(j.id)}">${MINE.has(j.id)?'<span class="mk">GET</span>':''}<div class="pl" style="background:${c}">${e?(e.img?`<img src="${esc(e.img)}" alt="" loading="lazy">`:esc(first(j.f))):'？'}</div>
+ <div class="no">${esc(F[j.f]?.name)} ${no(j)}</div><div class="nm">${esc(j.n)}</div>${e?`<div class="tg">${esc(e.tagline)}</div>`:''}${status(e)}</button>`}
+function list(){const q=$('#q').value.trim(),tg=$('#tag').value,only=$('#only').checked,mo=$('#mineOnly').checked;
+ return D.jobs.filter(j=>(!field||j.f===field)&&(!tg||j.t.includes(tg))&&(!only||j.e)&&(!mo||MINE.has(j.id))&&(!q||(j.n+j.a+(j.e?.tagline||'')).includes(q)))
+  .sort((a,b)=>(!!b.e?.video-!!a.e?.video)||(!!b.e-!!a.e))}
+function render(){const L=list();$('#sum').textContent=`${L.length} 種（動画あり ${L.filter(j=>j.e?.video).length}・近日公開 ${L.filter(j=>j.e&&!j.e.video).length}）`;
+ $('#grid').innerHTML=L.slice(0,shown).map(card).join('');$('#more').hidden=L.length<=shown}
+function chips(){$('#chips').innerHTML=[{id:'',name:'すべて',color:'#1E2B4A'},...D.fields].map(f=>{const n=D.jobs.filter(j=>!f.id||j.f===f.id).length;
+ return `<button class="chip" data-f="${f.id}" aria-pressed="${f.id===field}" style="${f.id===field?'background:'+f.color:''}">${esc(f.name)} ${n}</button>`}).join('')}
+function open(id){const j=D.jobs.find(x=>x.id===id);if(!j)return;const e=j.e,c=F[j.f]?.color;
+ $('#dl').innerHTML=`<button class="x" id="cl" aria-label="とじる">×</button><div class="pl" style="background:${e?c:'var(--ghost)'};${e?'':'color:var(--mut)'}">${e?(e.img?`<img src="${esc(e.img)}" alt="">`:esc(first(j.f))):'？'}</div>
+ <div class="no" style="margin-top:10px;font-weight:700;color:var(--mut)">${esc(F[j.f]?.name)} ${no(j)}${j.a?'　別名: '+esc(j.a):''}</div><h3>${esc(j.n)}</h3>
+ ${e?`<p style="font-weight:700;margin:0">${esc(e.tagline)}</p><p>${esc(e.lead)}</p>`:'<p>この仕事の動画は、まだありません。リクエストは YouTube のコメントで。</p>'}
+ <div class="tags">${[...j.t].map(t=>T[t]?`<span>${esc(T[t])}</span>`:'').join('')}</div>
+ ${e?.video?`<a class="go" href="https://www.youtube.com/watch?v=${encodeURIComponent(e.video)}" target="_blank" rel="noopener">▶ 動画を見る（YouTube）</a>`:e?`<p class="st s" style="display:inline-block">近日公開</p>`:''}`;
+ $('#dlg').showModal();$('#cl').onclick=()=>$('#dlg').close()}
+function feature(){const L=D.jobs.filter(j=>j.e);const j=L.find(x=>x.e.video)||L[Math.floor(Math.random()*L.length)];if(!j)return;
+ $('#feature').innerHTML=`<div><div class="plate" style="background:${F[j.f].color}">${j.e.img?`<img src="${esc(j.e.img)}" alt="">`:esc(first(j.f))}</div></div><div><div class="no">${esc(F[j.f].name)} ${no(j)}</div><h3>${esc(j.n)}</h3>
+ <p class="lead">${esc(j.e.tagline)}</p><p class="lead">${esc(j.e.lead.slice(0,70))}${j.e.lead.length>70?'…':''}</p><button class="more" style="margin:0" data-id="${esc(j.id)}">ページを開く</button></div>`}
+document.addEventListener('click',ev=>{const b=ev.target.closest('[data-id]');if(b){open(b.dataset.id);return}
+ const c=ev.target.closest('[data-f]');if(c){field=c.dataset.f;shown=120;chips();render()}});
+$('#dlg').addEventListener('click',ev=>{if(ev.target===$('#dlg'))$('#dlg').close()});
+['input','change'].forEach(t=>{$('#q').addEventListener(t,()=>{shown=120;render()});$('#tag').addEventListener(t,()=>{shown=120;render()});$('#only').addEventListener(t,()=>{shown=120;render()})});
+$('#more').onclick=()=>{shown+=120;render()};
+$('#mineOnly').addEventListener('change',()=>{shown=120;render()});
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;d.fields.forEach(f=>F[f.id]=f);d.tags.forEach(t=>T[t.c]=t.name);
+ $('#tag').insertAdjacentHTML('beforeend',d.tags.map(t=>`<option value="${t.c}">${esc(t.name)}</option>`).join(''));
+ const n=d.jobs.filter(j=>j.e).length;$('#nFound').textContent=n;$('#nAll').textContent=d.jobs.length.toLocaleString();$('#pFound').style.width=(100*n/d.jobs.length).toFixed(1)+'%';
+ feature();chips();saveMine();render()}).catch(()=>{$('#sum').textContent='データを読み込めませんでした'});
+}
+</script>
+</body>
+</html>
